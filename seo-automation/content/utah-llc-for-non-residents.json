@@ -1,0 +1,38 @@
+{
+ "slug": "utah-llc-for-non-residents",
+ "title": "Utah LLC for Non-Residents: Cost and Steps (2026)",
+ "h1": "How to Form a Utah LLC as a Non-Resident (2026 Cost and Steps)",
+ "description": "How non-US founders form a Utah LLC in 2026: $59 certificate of organization, $18 annual renewal, registered agent, online filing, EIN and Form 5472.",
+ "category": "Blog • LLC Formation",
+ "emoji": "🏔️📄💵",
+ "card_category": "LLC Formation",
+ "body_html": "<p class=\"answer\"><strong>Short answer:</strong> Anyone can form a Utah LLC from abroad, with no US citizenship, residency or visa. You file a certificate of organization online with the Utah Division of Corporations and Commercial Code for $59, appoint a registered agent, then get an EIN from the IRS. Each year the LLC files a renewal (annual report) for $18, due on the anniversary of its registration. Utah's fees are among the lowest in the country.</p>\n<h2>What Utah charges</h2>\n<p>From the Division's Fiscal Year 2026 fee schedule, effective July 1, 2025:</p>\n<ul>\n<li><strong>Certificate of organization:</strong> $59.</li>\n<li><strong>Annual renewal:</strong> $18, which includes a $5 surcharge for the state's single sign-on portal.</li>\n<li><strong>Late renewal fee:</strong> $10.</li>\n<li><strong>Reinstatement:</strong> $54, plus $18 for each missed year and the $10 delinquency fee.</li>\n<li><strong>Name reservation:</strong> $22, optional.</li>\n<li><strong>Expedited processing:</strong> $75 per filing, optional.</li>\n<li><strong>EIN:</strong> free from the IRS.</li>\n</ul>\n<p>All state processing fees are nonrefundable.</p>\n<h2>Step by step</h2>\n<ol>\n<li><strong>Check the name</strong> with the Division's online name availability search. Nothing is final until the Division approves the filing.</li>\n<li><strong>Appoint a registered agent.</strong> The agent receives legal papers and the state's renewal notices. As a non-resident you will normally hire a commercial registered agent service.</li>\n<li><strong>File the certificate of organization online</strong> at businessregistration.utah.gov. You log in with a UtahID, choose Formations and select the LLC entity type.</li>\n<li><strong>Sign an operating agreement.</strong> It is not filed, but banks often ask for it.</li>\n<li><strong>Get an EIN</strong> with Form SS-4, then open a bank account.</li>\n</ol>\n<p>The Division says its current processing time is 7 to 10 business days, so pay for expedited processing if you need the LLC sooner.</p>\n<h2>The annual renewal</h2>\n<p>Every Utah business entity must file an annual report, which Utah calls a renewal, to stay active. It is due one year from the date the LLC registered and every year after that, and the renewal period opens 60 days before that anniversary date. You can renew online and update the business address, registered agent or principals at no extra charge.</p>\n<p>The Division mails reminders as postcards to the registered agent. If you miss the renewal, a delinquency postcard follows, and if that is ignored an expiration notice is sent to the agent, the principal business address and one of the principals. An expired LLC has to be reinstated, which costs more than renewing on time, so make sure your agent forwards these notices to you.</p>\n<h2>Federal steps for non-resident owners</h2>\n<p>These apply to every US LLC, whatever the state.</p>\n<ul>\n<li><strong>EIN:</strong> without an SSN or ITIN you apply with Form SS-4 by fax or mail. See <a href=\"how-to-get-ein-without-ssn.html\">how to get an EIN without an SSN</a>.</li>\n<li><strong>Form 5472:</strong> a single-member LLC owned by a non-US person files Form 5472 with a pro forma Form 1120 each year with reportable transactions, even with no income. See <a href=\"form-5472-foreign-owned-llc.html\">Form 5472 for foreign-owned LLCs</a>.</li>\n<li><strong>BOI:</strong> LLCs formed in the US, including Utah LLCs, are exempt from FinCEN beneficial ownership reporting under the 2026 final rule. See <a href=\"boi-reporting-non-resident-llc-2026.html\">BOI reporting in 2026</a>.</li>\n</ul>\n<h2>Registered agent address vs business address</h2>\n<p>The registered agent's address is where the state and courts send legal papers. It is not automatically your business or mailing address, and many agents do not forward everyday mail or let you use their address for banking.</p>\n<p>Banks and payment providers usually ask for a business address and for each owner's real personal residential address, which for most non-residents is their home abroad. Many banks decline CMRA or virtual mailbox addresses as a business address, so check the bank's eligibility page before you apply. See <a href=\"what-is-a-cmra-address.html\">what a CMRA address is</a>.</p>\n<h2>Utah vs Wyoming</h2>\n<p>Utah is cheaper to start and keep than Wyoming: $59 to form and $18 a year, against Wyoming's $100 filing fee and $60 minimum annual report tax. Unlike Wyoming, Utah has a state income tax, so a Utah LLC with Utah business activity may have state tax filings. Utah makes most sense if you, a co-founder or your operations are in Utah. For a remote online business, compare <a href=\"wyoming-llc-for-non-residents.html\">Wyoming</a>, or see <a href=\"wyoming-vs-delaware-llc.html\">Wyoming vs Delaware</a>.</p>\n<p>The Residential Address forms Utah LLCs for non-US founders, including the EIN application. <a href=\"llc-formation.html\">See LLC formation</a>.</p>\n<p>This article is general information, not tax or legal advice.</p>",
+ "faqs": [
+  [
+   "Can a non-US citizen form a Utah LLC?",
+   "Yes. Utah does not require LLC owners to be US citizens or residents. You need a registered agent and file the certificate of organization online."
+  ],
+  [
+   "How much does a Utah LLC cost?",
+   "The certificate of organization costs $59 and the annual renewal costs $18 under the Fiscal Year 2026 fee schedule. Expedited processing is $75 per filing."
+  ],
+  [
+   "When is the Utah LLC renewal due?",
+   "One year from the date the LLC registered and every year after. The renewal period opens 60 days before the anniversary date."
+  ],
+  [
+   "What happens if I miss the Utah renewal?",
+   "The Division sends a delinquency notice, then an expiration notice. Reinstating an expired LLC costs $54 plus $18 for each missed year and a $10 delinquency fee."
+  ]
+ ],
+ "llms_summary": "A non-resident can form a Utah LLC online for $59 with a registered agent; the annual renewal costs $18 and is due each year on the registration anniversary, with a $10 late fee and reinstatement at $54 plus $18 per missed year.",
+ "sources": [
+  "https://commerce.utah.gov/wp-content/uploads/2023/04/currentfees.pdf",
+  "https://commerce.utah.gov/corporations/business-entities/domestic-limited-liability-company/",
+  "https://commerce.utah.gov/corporations/renewal-process/",
+  "https://commerce.utah.gov/corporations/faqs/how-to-renew-a-business/",
+  "https://commerce.utah.gov/corporations/faqs/i-received-a-postcard-in-the-mail-what-does-it-mean/",
+  "https://www.irs.gov/forms-pubs/about-form-ss-4",
+  "https://www.irs.gov/forms-pubs/about-form-5472"
+ ]
+}
