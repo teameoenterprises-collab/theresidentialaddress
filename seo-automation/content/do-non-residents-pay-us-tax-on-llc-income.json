@@ -1,0 +1,36 @@
+{
+ "slug": "do-non-residents-pay-us-tax-on-llc-income",
+ "title": "Do Non-Residents Pay US Tax on LLC Income? (2026)",
+ "h1": "Do Non-Residents Pay US Tax on US LLC Income?",
+ "description": "When a non-US owner of a US LLC owes US income tax: effectively connected income, the 30% FDAP rate, Form 1040-NR and what the IRS says.",
+ "category": "Blog • US Tax",
+ "emoji": "🧾🌍💵",
+ "card_category": "US Business",
+ "body_html": "<p class=\"answer\"><strong>Short answer:</strong> Sometimes. A non-resident owner pays US income tax on LLC profit only if it is effectively connected with a US trade or business, which generally means real business activity in the US, such as personal services performed in the US. That income is taxed after deductions at the same graduated rates as US residents. Certain passive US-source income, such as dividends, is instead taxed at a flat 30 percent or a lower treaty rate. Profit from work you do entirely outside the US is often not US taxable, but the LLC still has filing duties.</p>\n<h2>How the IRS sees a single-member LLC</h2>\n<p>A single-member LLC is disregarded for US income tax unless it elects to be taxed as a corporation. Its income is treated as the owner's income. So the question is really whether you, as a nonresident alien, owe US tax on that income.</p>\n<h2>Effectively connected income</h2>\n<p>The IRS says that when a foreign person is engaged in a US trade or business, all US-source income connected with that business is effectively connected income (ECI). ECI is taxed, after allowable deductions, at the graduated rates that apply to US citizens and residents, and it is reported on Form 1040-NR.</p>\n<p>When are you engaged in a US trade or business? The IRS says:</p>\n<ul>\n<li>Foreign persons generally are engaged in a US trade or business when personal services are performed in the US.</li>\n<li>The activities must be \"considerable, continuous and regular\" to qualify.</li>\n<li>A partner in a partnership engaged in a US trade or business is treated as engaged in it too, which matters for multi-member LLCs.</li>\n<li>Profit from inventory sold in the US through a US business is ECI.</li>\n</ul>\n<h2>Passive income: the 30% rate</h2>\n<p>US-source fixed or periodic income that is not ECI, such as dividends or certain royalties, is taxed at a flat 30 percent or a lower treaty rate if you qualify, and no deductions are allowed. It is usually withheld at the source. A nonresident can have both ECI and this kind of income in the same year.</p>\n<h2>Common situations</h2>\n<ul>\n<li><strong>You work only from abroad</strong> with no US office, staff, inventory or agents: the LLC's service income is often foreign-source and not ECI, so there may be no US income tax. This depends on the facts.</li>\n<li><strong>You travel to the US and do the work there:</strong> income from personal services performed in the US is generally ECI.</li>\n<li><strong>The LLC sells inventory in the US</strong> or has US employees, an office or a warehouse: ECI is likely.</li>\n<li><strong>Your country has a tax treaty with the US:</strong> the treaty may limit US tax on business profits. Check the <a href=\"https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z\">IRS treaty list</a> and the treaty text.</li>\n</ul>\n<h2>What you must file</h2>\n<ul>\n<li><strong>Form 1040-NR:</strong> the IRS says you must file a return if you are a nonresident alien engaged or considered to be engaged in a US trade or business during the year. Filing is also how you claim deductions, and the IRS says deductions can be lost if the return is not filed within 16 months of its due date.</li>\n<li><strong>Due date:</strong> April 15 for calendar-year filers with wages subject to withholding or an office or place of business in the US; otherwise June 15. Form 4868 gives an extension if filed by the regular due date.</li>\n<li><strong>Form 5472:</strong> a foreign-owned single-member LLC generally files Form 5472 with a pro forma Form 1120 every year it has reportable transactions, even when no tax is due. See <a href=\"form-5472-foreign-owned-llc.html\">Form 5472 for foreign-owned LLCs</a>.</li>\n<li><strong>Forms for clients and platforms:</strong> see <a href=\"w-8ben-or-w-9-foreign-owned-llc.html\">W-8BEN or W-9 for a foreign-owned LLC</a>.</li>\n</ul>\n<p>If you need to file a 1040-NR, you need an SSN or ITIN. See <a href=\"itin-vs-ein-non-resident-llc-owner.html\">ITIN vs EIN for a non-resident LLC owner</a>.</p>\n<h2>Don't forget your home country</h2>\n<p>No US tax does not mean no tax. Most countries tax their residents on business income they earn, wherever the company is registered. See our country guides, such as <a href=\"us-llc-for-indian-founders.html\">India</a> or <a href=\"us-llc-for-uk-founders.html\">the UK</a>, and speak to a local tax adviser.</p>\n<p>The Residential Address handles <a href=\"itin-application.html\">ITIN applications</a> for $700 for owners who need to file a US return.</p>\n<p>This article is general information, not tax or legal advice.</p>",
+ "faqs": [
+  [
+   "Does a non-resident pay US tax on US LLC profit?",
+   "Only on income effectively connected with a US trade or business, plus flat-rate tax on certain passive US-source income. Profit from services performed entirely outside the US is often not US taxable, depending on the facts."
+  ],
+  [
+   "What tax rate applies to effectively connected income?",
+   "The IRS taxes effectively connected income, after allowable deductions, at the same graduated rates that apply to US citizens and residents."
+  ],
+  [
+   "What is the 30% tax for non-residents?",
+   "US-source fixed or periodic income that is not effectively connected, such as dividends, is taxed at a flat 30 percent or a lower treaty rate, with no deductions."
+  ],
+  [
+   "Do I need to file Form 1040-NR if my LLC made no US taxable income?",
+   "The IRS says a nonresident alien engaged in a US trade or business during the year must file. If you are not engaged in a US business and your US tax was fully withheld, you may not need to. The LLC may still need Form 5472."
+  ]
+ ],
+ "llms_summary": "A nonresident owner of a US single-member LLC pays US income tax only on income effectively connected with a US trade or business (taxed at graduated rates after deductions, reported on Form 1040-NR) and a flat 30% or treaty rate on certain passive US-source income; services performed entirely outside the US are often not US taxable, but Form 5472 filing still applies.",
+ "sources": [
+  "https://www.irs.gov/individuals/international-taxpayers/effectively-connected-income-eci",
+  "https://www.irs.gov/individuals/international-taxpayers/taxation-of-nonresident-aliens",
+  "https://www.irs.gov/individuals/international-taxpayers/nonresident-aliens",
+  "https://www.irs.gov/publications/p519",
+  "https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z"
+ ]
+}
