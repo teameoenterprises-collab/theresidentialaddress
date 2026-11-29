@@ -8328,7 +8328,7 @@ function trkHTML(d, ticket, again) {
       </div>
     </div>
     ${d.pending && !d.found ? '<div class="trk-note">We’ve asked the carrier for this shipment. The first scans usually appear within a few minutes; press Refresh shortly.</div>' : ''}
-    ${!d.pending && !d.found ? '<div class="trk-note">The carrier has no scans for this number yet. This is normal for the first 24 hours after shipping.</div>' : ''}
+    ${!d.pending && !d.found && !d.unavailable ? '<div class="trk-note">The carrier has no scans for this number yet. This is normal for the first 24 hours after shipping.</div>' : ''}
     <div class="trk-bar">${labels.map((_, i) => `<div class="${step > i ? 'on' : ''}"></div>`).join('')}</div>
     <div class="trk-bar-lbl">${labels.map((l, i) => `<span class="${step === i + 1 ? 'on' : ''}">${l}</span>`).join('')}</div>
     <div class="trk-details">
