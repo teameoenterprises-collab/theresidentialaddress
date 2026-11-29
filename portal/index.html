@@ -2560,6 +2560,46 @@
     .ls-row:last-child { border-bottom:none; }
     .ls-signers { font-size:12px; color:var(--muted); margin-top:4px; }
     .ls-actions { display:flex; gap:6px; flex-wrap:wrap; }
+
+    /* Live package tracking */
+    .trk-form { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .trk-form .search-wrap input { width:100%; }
+    .trk-hero { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; padding-bottom:16px; border-bottom:1px solid var(--parch2); }
+    .trk-num { font-size:15px; font-weight:700; color:var(--ink); word-break:break-all; }
+    .trk-carrier { font-size:12.5px; color:var(--muted); margin-top:3px; }
+    .trk-status { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; padding:5px 12px; border-radius:20px; }
+    .trk-st-transit  { background:var(--blue-bg);  color:var(--blue); }
+    .trk-st-out      { background:#ede9fe;         color:#4c1d95; }
+    .trk-st-done     { background:var(--green-bg); color:var(--green); }
+    .trk-st-wait     { background:var(--amber-bg); color:var(--amber); }
+    .trk-st-bad      { background:var(--red-bg);   color:var(--red); }
+    .trk-st-none     { background:#f3f4f6;         color:#6b7280; }
+    .trk-eta { font-size:22px; font-weight:600; color:var(--ink); margin-top:8px; font-family:'Cormorant Garamond',serif; }
+    .trk-eta-lbl { font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-top:12px; }
+    .trk-bar { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:18px 0 6px; }
+    .trk-bar div { height:6px; border-radius:4px; background:var(--parch2); }
+    .trk-bar div.on { background:var(--gold); }
+    .trk-bar-lbl { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; font-size:11px; color:var(--muted); }
+    .trk-bar-lbl span.on { color:var(--ink); font-weight:600; }
+    .trk-details { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px 18px; margin:18px 0; padding:14px 16px; background:var(--parch); border-radius:10px; }
+    .trk-kv { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+    .trk-v { font-size:13.5px; color:var(--ink); font-weight:500; margin-top:2px; word-break:break-word; }
+    .trk-sec { font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:18px 0 10px; font-weight:600; }
+    .trk-steps { list-style:none; margin:0; padding:0; }
+    .trk-step { display:flex; gap:12px; position:relative; padding-bottom:16px; }
+    .trk-step:last-child { padding-bottom:0; }
+    .trk-step:not(:last-child)::before { content:''; position:absolute; left:7px; top:18px; bottom:0; width:2px; background:#e5e7eb; }
+    .trk-dot { width:16px; height:16px; border-radius:50%; flex-shrink:0; margin-top:2px; border:3px solid #e5e7eb; background:#fff; }
+    .trk-step.first .trk-dot { border-color:var(--gold); background:var(--gold); box-shadow:0 0 0 4px rgba(184,151,58,.22); }
+    .trk-step-title { font-size:13.5px; font-weight:600; color:var(--ink); }
+    .trk-step-sub { font-size:12px; color:var(--muted); margin-top:2px; }
+    .trk-note { font-size:12px; color:var(--muted); margin-top:14px; line-height:1.5; }
+    .trk-demo { background:var(--amber-bg); color:var(--amber); font-size:12px; font-weight:600; padding:8px 12px; border-radius:8px; margin-bottom:14px; }
+    .trk-ship-row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    #trk-overlay { position:fixed; inset:0; background:rgba(12,15,10,0.50); backdrop-filter:blur(4px); z-index:360; display:none; align-items:flex-start; justify-content:center; padding:24px; overflow-y:auto; }
+    #trk-overlay.open { display:flex; }
+    .trk-modal { background:var(--white); border-radius:16px; padding:24px 26px; width:100%; max-width:720px; box-shadow:var(--shadow-l); }
+    @media (max-width:560px) { .trk-eta { font-size:18px; } .trk-modal { padding:18px; } #trk-overlay { padding:10px; } }
     /* Email Settings */
     .es-toggle-row { display:flex; align-items:center; gap:14px; padding:13px 0; border-bottom:1px solid var(--parch2); }
     .es-toggle-info { flex:1; }
@@ -3869,6 +3909,30 @@
           <div class="empty-state-icon">📦</div>
           <p>No shipping requests yet.</p>
         </div>
+      </div>
+    </div>
+
+    <!-- ── CLIENT: Track My Mail (live package tracking) ───────────── -->
+    <div id="page-track-mail" class="page">
+      <div class="page-header">
+        <div class="page-header-left">
+          <h2>Track My Mail</h2>
+          <p>Live status, location and delivery estimate for the mail we ship to you</p>
+        </div>
+      </div>
+      <div class="card">
+        <form class="trk-form" onsubmit="event.preventDefault(); trackMailLookup();">
+          <div class="search-wrap" style="flex:1;min-width:0;">
+            <span class="search-icon">🔎</span>
+            <input type="text" id="trk-input" placeholder="Tracking number, e.g. 1234567890" autocomplete="off" maxlength="40" />
+          </div>
+          <button type="submit" class="btn btn-gold" id="trk-go">Track</button>
+        </form>
+        <div id="trk-result" style="margin-top:16px;"></div>
+      </div>
+      <div class="card" style="margin-top:20px;">
+        <div class="card-title">📦 Your shipments</div>
+        <div id="trk-shipments"><div class="empty-state"><div class="empty-state-icon">⏳</div><p>Loading…</p></div></div>
       </div>
     </div>
 
@@ -8026,6 +8090,16 @@ async function submitCreateTicket() {
 <!-- ================================================================
      EDIT LEASE / ADDRESS MODAL
 ================================================================ -->
+<div id="trk-overlay" onclick="if(event.target===this)closeTrackModal()">
+  <div class="trk-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--ink);">📍 Live tracking</div>
+      <button onclick="closeTrackModal()" style="background:none;border:none;font-size:20px;color:var(--muted);cursor:pointer;">✕</button>
+    </div>
+    <div id="trk-modal-body"></div>
+  </div>
+</div>
+
 <div id="lease-overlay" onclick="if(event.target===this)closeLeaseForm()">
   <div class="lease-modal">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
@@ -8113,6 +8187,182 @@ async function submitCreateTicket() {
 </div>
 
 <script>
+// ================================================================
+// LIVE PACKAGE TRACKING (client "Track My Mail" + staff 📍 on ship requests)
+// ================================================================
+// Data comes from the `track-package` Edge Function, which calls the
+// tracking API with a server-side key and caches results (see TRACKING.md).
+// Clients can track the numbers on their own ship requests; staff any number.
+const TRK_STATUS = {
+  NotFound:           ['No scans yet',        'trk-st-none',    '🕓', 0],
+  InfoReceived:       ['Label created',       'trk-st-wait',    '🏷️', 1],
+  InTransit:          ['In transit',          'trk-st-transit', '🚚', 2],
+  AvailableForPickup: ['Ready for pickup',    'trk-st-out',     '📍', 3],
+  OutForDelivery:     ['Out for delivery',    'trk-st-out',     '🛵', 3],
+  DeliveryFailure:    ['Delivery attempt failed', 'trk-st-bad', '⚠️', 3],
+  Delivered:          ['Delivered',           'trk-st-done',    '✅', 4],
+  Exception:          ['Problem with shipment','trk-st-bad',    '⚠️', 2],
+  Expired:            ['Tracking expired',    'trk-st-none',    '⌛', 2],
+  Returned:           ['Returned to sender',  'trk-st-bad',     '↩️', 2],
+};
+let trkTimer = null, trkCurrent = '';
+function trkClean(n) { return String(n || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 40); }
+async function trkFn(action, payload) {
+  const { data: { session } } = await sb.auth.getSession();
+  const r = await fetch(SUPABASE_URL + '/functions/v1/track-package', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + (session?.access_token || '') },
+    body: JSON.stringify(Object.assign({ action }, payload || {})),
+  });
+  let d = {}; try { d = await r.json(); } catch {}
+  if (r.status === 404 && !d.error) d.error = 'Live tracking is not switched on yet.';
+  if (!r.ok || d.error) { const e = new Error(d.error || ('Request failed (' + r.status + ')')); e.code = d.code; throw e; }
+  return d;
+}
+function trkShipments() {
+  return (clientTickets || []).filter(t => t.type === 'ship_mail')
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+}
+function trkFmtTime(iso) {
+  if (!iso) return '';
+  const d = new Date(iso); if (isNaN(d)) return esc(String(iso));
+  return d.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+function trkFmtDay(s) {
+  if (!s) return '';
+  const d = new Date(String(s).length === 10 ? s + 'T12:00:00' : s); if (isNaN(d)) return String(s);
+  return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+}
+async function loadTrackMail() {
+  await loadClientTickets();
+  renderTrackShipments({});
+  try {
+    const d = await trkFn('summary');
+    const m = {}; (d.items || []).forEach(i => { m[i.tracking_number] = i; });
+    renderTrackShipments(m);
+  } catch (e) { /* summary is optional: the list still works without it */ }
+  const first = trkShipments().find(t => t.ship_tracking);
+  const input = document.getElementById('trk-input');
+  if (first && input && !input.value) trackMailLookup(first.ship_tracking);
+}
+function renderTrackShipments(summary) {
+  const el = document.getElementById('trk-shipments');
+  if (!el) return;
+  const list = trkShipments();
+  if (!list.length) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><p>No shipments yet. When we ship your mail, its tracking appears here.</p></div>';
+    return;
+  }
+  el.innerHTML = list.map(t => {
+    const num = trkClean(t.ship_tracking), sm = num ? summary[num] : null;
+    const st = sm ? (TRK_STATUS[sm.status] || TRK_STATUS.NotFound) : null;
+    let sub;
+    if (t.status !== 'completed') sub = 'Being prepared · requested ' + fmtDate(t.created_at);
+    else if (!num) sub = 'Shipped ' + fmtDate(t.shipped_at || t.updated_at) + ' · tracking number not added';
+    else sub = (sm?.carrier ? sm.carrier + ' · ' : '') + 'Shipped ' + fmtDate(t.shipped_at || t.updated_at)
+      + (sm?.status === 'Delivered' && sm.delivered_at ? ' · delivered ' + trkFmtDay(sm.delivered_at) : sm?.eta_to ? ' · expected by ' + trkFmtDay(sm.eta_to) : '');
+    return `<div class="mx-row trk-ship-row">
+      <div style="min-width:0;"><div style="font-size:13.5px;font-weight:600;color:var(--ink);">${num ? esc(num) : 'Ship request · ' + fmtDate(t.created_at)}
+        ${st ? `<span class="trk-status ${st[1]}" style="font-size:11px;padding:2px 9px;margin-left:6px;">${st[2]} ${esc(st[0])}</span>` : ''}</div>
+      <div style="font-size:12px;color:var(--muted);">${esc(sub)}</div></div>
+      ${num ? `<button class="btn btn-ghost btn-sm" onclick="trackMailLookup('${esc(num)}')">Track</button>` : ''}</div>`;
+  }).join('');
+}
+async function trackMailLookup(num, refresh) {
+  const input = document.getElementById('trk-input');
+  if (num) input.value = num;
+  const n = trkClean(input.value);
+  const out = document.getElementById('trk-result');
+  if (n.length < 6) { out.innerHTML = '<div class="trk-note" style="color:var(--red);">Please enter a full tracking number.</div>'; return; }
+  trkCurrent = n;
+  const t = trkShipments().find(x => trkClean(x.ship_tracking) === n) || null;
+  await trkLoadInto(out, n, t, !!refresh, 'trackMailLookup');
+  clearInterval(trkTimer);
+  // Keep it live while the page is open: re-check every 5 minutes (cached server-side).
+  trkTimer = setInterval(() => {
+    if (!document.getElementById('page-track-mail')?.classList.contains('active') || trkCurrent !== n) { clearInterval(trkTimer); return; }
+    trkLoadInto(out, n, t, false, 'trackMailLookup', true);
+  }, 5 * 60 * 1000);
+}
+async function trkLoadInto(out, n, ticket, refresh, again, quiet) {
+  if (!quiet) out.innerHTML = '<div class="empty-state" style="padding:20px;"><div class="empty-state-icon">⏳</div><p>Checking with the carrier…</p></div>';
+  const btn = document.getElementById('trk-go'); if (btn && !quiet) btn.disabled = true;
+  try {
+    const d = await trkFn('track', { number: n, refresh: !!refresh });
+    out.innerHTML = trkHTML(d, ticket, again);
+  } catch (e) {
+    if (!quiet) out.innerHTML = '<div class="trk-note" style="color:var(--red);">' + esc(e.message) + '</div>';
+  }
+  if (btn) btn.disabled = false;
+}
+function trkHTML(d, ticket, again) {
+  const st = TRK_STATUS[d.status] || TRK_STATUS.NotFound;
+  const step = st[3];
+  const delivered = d.status === 'Delivered';
+  const eta = d.eta_to || d.eta_from;
+  const etaTxt = delivered ? trkFmtTime(d.delivered_at || d.last_event?.time)
+    : eta ? (d.eta_from && d.eta_to && d.eta_from.slice(0, 10) !== d.eta_to.slice(0, 10) ? trkFmtDay(d.eta_from) + ' – ' + trkFmtDay(d.eta_to) : trkFmtDay(eta))
+    : (ticket ? 'Allow ' + (typeof TIMELINE !== 'undefined' ? TIMELINE.shipTotal : '2–4 weeks') + ' from your request' : 'Not given by the carrier yet');
+  const kv = (k, v) => v ? `<div><div class="trk-kv">${k}</div><div class="trk-v">${esc(v)}</div></div>` : '';
+  const q = "'" + esc(d.number) + "'";
+  const events = (d.events || []);
+  const ourSteps = [];
+  if (ticket) {
+    if (ticket.shipped_at) ourSteps.push({ time: ticket.shipped_at, description: 'Packed and handed to the carrier by The Residential Address', location: '' });
+    ourSteps.push({ time: ticket.created_at, description: 'Ship request received', location: '' });
+  }
+  const all = events.concat(ourSteps.filter(o => !events.length || Date.parse(o.time) <= Date.parse(events[events.length - 1].time || 0)));
+  const labels = ['Label created', 'In transit', 'Out for delivery', 'Delivered'];
+  return `${d.demo ? '<div class="trk-demo">Demo data: live tracking isn’t connected yet, so this shows a sample shipment.</div>' : d.test ? '<div class="trk-demo">Shippo test data: this is a Shippo test number, not a real parcel.</div>' : ''}
+    <div class="trk-hero">
+      <div style="min-width:0;">
+        <div class="trk-num">${esc(d.number)}</div>
+        <div class="trk-carrier">${esc(d.carrier || 'Carrier being identified')}${d.service ? ' · ' + esc(d.service) : ''}${ticket?.ship_method ? ' · ' + esc(SHIP_METHOD_LABELS?.[ticket.ship_method] || ticket.ship_method) : ''}</div>
+        <div style="margin-top:10px;"><span class="trk-status ${st[1]}">${st[2]} ${esc(st[0])}</span></div>
+        <div class="trk-eta-lbl">${delivered ? 'Delivered' : 'Estimated delivery'}</div>
+        <div class="trk-eta">${esc(etaTxt)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+        <button class="btn btn-ghost btn-sm" onclick="${again}(${q}, true)">↻ Refresh</button>
+        ${d.carrier_url ? `<a class="btn btn-ghost btn-sm" href="${esc(d.carrier_url)}" target="_blank" rel="noopener noreferrer">${esc(d.carrier || 'Carrier')} website ↗</a>` : ''}
+      </div>
+    </div>
+    ${d.pending && !d.found ? '<div class="trk-note">We’ve asked the carrier for this shipment. The first scans usually appear within a few minutes; press Refresh shortly.</div>' : ''}
+    ${!d.pending && !d.found ? '<div class="trk-note">The carrier has no scans for this number yet. This is normal for the first 24 hours after shipping.</div>' : ''}
+    <div class="trk-bar">${labels.map((_, i) => `<div class="${step > i ? 'on' : ''}"></div>`).join('')}</div>
+    <div class="trk-bar-lbl">${labels.map((l, i) => `<span class="${step === i + 1 ? 'on' : ''}">${l}</span>`).join('')}</div>
+    <div class="trk-details">
+      ${kv('Current location', d.last_event?.location)}
+      ${kv('Last update', d.last_event ? trkFmtTime(d.last_event.time) : '')}
+      ${kv('From', d.origin)}
+      ${kv('To', d.destination || (ticket ? [ticket.ship_city, ticket.ship_country].filter(Boolean).join(', ') : ''))}
+      ${kv('Shipped', d.shipped_at ? trkFmtDay(d.shipped_at) : ticket?.shipped_at ? trkFmtDay(ticket.shipped_at) : '')}
+      ${kv('Days in transit', d.days_in_transit != null && d.found ? String(d.days_in_transit) : '')}
+      ${kv('Weight', d.weight)}
+      ${kv('Pieces', d.pieces)}
+      ${kv('Dimensions', d.dimensions)}
+      ${kv('Signed for by', d.signed_by)}
+      ${kv('Carrier phone', d.carrier_phone)}
+    </div>
+    ${d.status_detail && !d.demo ? `<div class="trk-note" style="margin-top:0;">${esc(d.status_detail)}</div>` : ''}
+    <div class="trk-sec">Shipment history</div>
+    ${all.length ? '<ol class="trk-steps">' + all.map((e, i) => `
+      <li class="trk-step ${i === 0 ? 'first' : ''}"><div class="trk-dot"></div>
+        <div><div class="trk-step-title">${esc(e.description || '')}</div>
+        <div class="trk-step-sub">${esc(trkFmtTime(e.time))}${e.location ? ' · ' + esc(e.location) : ''}</div></div></li>`).join('') + '</ol>'
+      : '<div class="trk-note">No scans yet.</div>'}
+    <div class="trk-note">Updated ${esc(trkFmtTime(d.fetched_at))}. This page re-checks automatically every few minutes while it’s open.</div>`;
+}
+// Staff: 📍 on a ship request opens live tracking in a pop-up.
+async function openTrackModal(num, refresh) {
+  const n = trkClean(num); if (!n) return;
+  document.getElementById('trk-overlay').classList.add('open');
+  const t = (allTickets || []).find(x => trkClean(x.ship_tracking) === n) || null;
+  await trkLoadInto(document.getElementById('trk-modal-body'), n, t, !!refresh, 'openTrackModal');
+}
+function closeTrackModal() { document.getElementById('trk-overlay').classList.remove('open'); }
+function clientTrackFromShip(num) { navTo('track-mail'); setTimeout(() => trackMailLookup(num), 50); }
+
 // ================================================================
 // ADMIN — LEASES: create from template, send for e-signing
 // ================================================================
@@ -9259,6 +9509,7 @@ function setupSidebar() {
       ${sbLabel('Menu')}
       ${sbItem('overview', '🏠', 'Overview')}
       ${sbItem('mail',     '📬', 'Manage My Mail', 'mail-nav-badge')}
+      ${sbItem('track-mail', '🚚', 'Track My Mail')}
       ${sbItem('docs',     '📄', 'Documents')}
       ${sbItem('mail-rep', '💬', 'Message Rep',    'rep-msg-badge')}
     `;
@@ -9287,6 +9538,7 @@ function navTo(pageId) {
   } else if (currentProfile) {
     if (pageId === 'proof')    loadClientProofs();
     if (pageId === 'tickets' || pageId === 'ship-mail' || pageId === 'mail') loadClientTickets();
+    if (pageId === 'track-mail') loadTrackMail();
     if (pageId === 'mail-rep') loadRepThreads();
   }
   if (window.innerWidth <= 860) closeSidebar();
@@ -9956,7 +10208,7 @@ function renderShipHistory() {
       </div>
       ${items ? `<div style="font-size:12px;color:var(--ink2);line-height:1.6;margin-top:6px;white-space:pre-wrap;">${esc(items)}</div>` : ''}
       <div style="font-size:11.5px;color:var(--muted);margin-top:4px;white-space:pre-line;">To: ${esc(shipAddressText(t).replace(/\n/g, ', '))}</div>
-      ${t.ship_tracking ? `<div style="font-size:12px;margin-top:4px;">🔎 Tracking: <strong>${esc(t.ship_tracking)}</strong></div>` : ''}
+      ${t.ship_tracking ? `<div style="font-size:12px;margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">🔎 Tracking: <strong>${esc(t.ship_tracking)}</strong> <button class="btn btn-ghost btn-sm" style="padding:3px 10px;font-size:11.5px;" onclick="event.stopPropagation();clientTrackFromShip('${esc(trkClean(t.ship_tracking))}')">🚚 Track live</button></div>` : ''}
     </div>`;
   }).join('');
 }
@@ -10016,6 +10268,7 @@ function renderAdminShipMail() {
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-gold btn-sm" onclick="adminOpenTicket('${t.id}')">Open &amp; Reply</button>
           ${t.status !== 'completed' ? `<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();quickMarkShipped('${t.id}')">✈️ Mark Shipped</button>` : ''}
+          ${t.ship_tracking && currentProfile?.role === 'admin' ? `<button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openTrackModal('${esc(trkClean(t.ship_tracking))}')">📍 Live tracking</button>` : ''}
         </div>
       </div>
     </div>`;
