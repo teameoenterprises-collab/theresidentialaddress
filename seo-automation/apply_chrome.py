@@ -169,6 +169,24 @@ def icons(s):
 HEAD_TAGS = '  <link rel="stylesheet" href="site.css">\n'
 JS_TAG = '  <script src="site.js" defer></script>\n'
 
+TITLE_MAX = 70  # Bing flags titles over ~70 characters
+BRAND_SUFFIX = " | The Residential Address"
+
+def fit_title(s):
+    """Keep <title> within TITLE_MAX: drop the brand suffix first, then a trailing year tag."""
+    import html as _h
+    m = re.search(r"<title>(.*?)</title>", s, re.S)
+    if not m: return s
+    raw = re.sub(r"\s+", " ", m.group(1)).strip()
+    t = _h.unescape(raw)
+    if len(t) > TITLE_MAX and t.endswith(BRAND_SUFFIX):
+        t = t[: -len(BRAND_SUFFIX)]
+    if len(t) > TITLE_MAX:
+        t = re.sub(r"\s*\(2\d{3}(?: [A-Za-z]+)?\)$", "", t)
+    new = _h.escape(t, quote=False)
+    if new == raw: return s
+    return s[:m.start(1)] + new + s[m.end(1):]
+
 def apply(f):
     s = open(f, encoding="utf-8").read()
     o = s
@@ -210,6 +228,7 @@ def apply(f):
                   "const header = document.getElementById('header') || document.createElement('div');")
     if 'src="site.js"' not in s:
         s = s.replace("</body>", JS_TAG + "</body>", 1)
+    s = fit_title(s)
     s = social(s, f)
     s = icons(s)
     if s != o:

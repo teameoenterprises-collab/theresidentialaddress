@@ -23,3 +23,7 @@
 
 **Never touch:** index.html, style.css, script.js, about.html, privacy.html, refer.html, vercel.json,
 assets/, portal/, residentalPortal/, supabase/, api/. Only create or update pages through build_page.py.
+
+**Titles and descriptions (Bing Webmaster checks)**
+- `title` in a content spec: 60 characters or fewer, without the brand. apply_chrome.py adds or drops " | The Residential Address" to keep the full title within 70 characters.
+- `description`: 120 to 160 characters.
