@@ -1,0 +1,36 @@
+{
+ "slug": "missouri-llc-for-non-residents",
+ "title": "Missouri LLC for Non-Residents: Cost and Steps (2026)",
+ "h1": "How to Form a Missouri LLC as a Non-Resident (2026 Cost and Steps)",
+ "description": "How non-US founders form a Missouri LLC: $50 online or $105 by paper, no annual report, a Missouri registered agent, then an EIN and Form 5472.",
+ "category": "Blog • LLC Formation",
+ "emoji": "🌉📄💵",
+ "card_category": "LLC Formation",
+ "body_html": "<p class=\"answer\"><strong>Short answer:</strong> Anyone can form a Missouri LLC from abroad, with no US citizenship, residency or visa. You file articles of organization with the Missouri Secretary of State for $50 online or $105 on paper, name a registered agent in Missouri, then get an EIN from the IRS. Missouri LLCs do not file an annual report with the Secretary of State.</p>\n<h2>What Missouri charges</h2>\n<p>From the Secretary of State's articles of organization form (LLC-1) and its business FAQ:</p>\n<ul>\n<li><strong>Articles of organization, online:</strong> $50.</li>\n<li><strong>Articles of organization, paper:</strong> $105. The state says filing online saves $55.</li>\n<li><strong>Annual report:</strong> none. The FAQ answers \"No\" to whether LLCs must file an annual report.</li>\n<li><strong>EIN:</strong> free from the IRS.</li>\n</ul>\n<p>Online filings must be paid by credit card, and every online filer needs an email address.</p>\n<h2>What the articles ask for</h2>\n<p>Form LLC-1 asks for:</p>\n<ul>\n<li><strong>A name</strong> that includes \"Limited Liability Company\", \"Limited Company\", \"LC\", \"L.C.\", \"L.L.C.\" or \"LLC\".</li>\n<li><strong>The purpose</strong> of the LLC.</li>\n<li><strong>A registered agent</strong> and its address in Missouri. A PO box is not accepted unless a street address is also given.</li>\n<li><strong>Management:</strong> whether the LLC is run by its members or by managers.</li>\n<li><strong>Duration:</strong> a number of years or perpetual.</li>\n<li><strong>Each organizer's name and street address.</strong> The form says organizers do not have to be members, managers or owners.</li>\n</ul>\n<p>Optional items include a principal office address and a future effective date of up to 90 days.</p>\n<h2>The registered agent rule</h2>\n<p>The Secretary of State says the registered agent must have a Missouri address. The agent can be an individual who lives in Missouri or a corporation authorized to do business in Missouri, and the agent's business office must be the same as the LLC's registered office. Most non-residents hire a commercial registered agent service to meet this rule.</p>\n<h2>Step by step</h2>\n<ol>\n<li><strong>Check the name</strong> with the Secretary of State's business search. You can reserve a name for up to 60 days, renewable twice.</li>\n<li><strong>Appoint a registered agent</strong> with a Missouri office.</li>\n<li><strong>File the articles of organization</strong> online for $50 or on paper for $105.</li>\n<li><strong>Sign an operating agreement.</strong> It is not filed, but banks often ask for it.</li>\n<li><strong>Get an EIN</strong> with Form SS-4, then open a bank account.</li>\n</ol>\n<h2>No annual report, but still some upkeep</h2>\n<p>Missouri is one of the few states where an LLC does not file a yearly report with the Secretary of State. You still need to keep a registered agent in place and update the state if the agent changes. If the LLC has Missouri activity such as employees or sales tax, it registers with the Missouri Department of Revenue separately. The Secretary of State's startup guide notes that members of a member-managed LLC are liable for state taxes the company owes, so do not ignore Missouri tax notices.</p>\n<h2>Federal steps for non-resident owners</h2>\n<ul>\n<li><strong>EIN:</strong> without an SSN or ITIN you apply with Form SS-4 by fax or mail. See <a href=\"how-to-get-ein-without-ssn.html\">how to get an EIN without an SSN</a>.</li>\n<li><strong>Form 5472:</strong> a single-member LLC owned by a non-US person files Form 5472 with a pro forma Form 1120 for each year with reportable transactions, even with no income. See <a href=\"form-5472-foreign-owned-llc.html\">Form 5472 for foreign-owned LLCs</a>.</li>\n<li><strong>BOI:</strong> LLCs formed in the US are exempt from FinCEN beneficial ownership reporting under the 2026 final rule. See <a href=\"boi-reporting-non-resident-llc-2026.html\">BOI reporting in 2026</a>.</li>\n</ul>\n<h2>Registered agent address vs business address</h2>\n<p>The registered agent's Missouri address is where the state and courts send legal papers. It is not automatically your business or mailing address, and many agents do not let you use their address for banking. Banks usually ask for a business address and for each owner's real personal residential address, which for most non-residents is their home abroad. Many banks decline CMRA or virtual mailbox addresses as a business address. See <a href=\"what-is-a-cmra-address.html\">what a CMRA address is</a>.</p>\n<h2>Missouri vs Wyoming</h2>\n<p>Missouri is cheap to form online and has no annual report fee. Wyoming charges a $100 filing fee and a $60 minimum annual report tax and has no state income tax. Missouri makes most sense if you, a co-founder or your operations are in Missouri, or if you want low yearly state fees. Compare <a href=\"wyoming-llc-for-non-residents.html\">Wyoming</a> or see all <a href=\"us-llc-guides-by-state-and-country.html\">state and country guides</a>.</p>\n<p>The Residential Address forms LLCs for non-US founders, including the EIN application. <a href=\"llc-formation.html\">See LLC formation</a>.</p>\n<p>This article is general information, not tax or legal advice.</p>",
+ "faqs": [
+  [
+   "Can a non-US citizen form a Missouri LLC?",
+   "Yes. Missouri does not require members or organizers to be US citizens or residents. You need a registered agent with a Missouri address."
+  ],
+  [
+   "How much does a Missouri LLC cost?",
+   "The articles of organization cost $50 filed online or $105 on paper, according to the Missouri Secretary of State."
+  ],
+  [
+   "Does a Missouri LLC file an annual report?",
+   "No. The Secretary of State's FAQ says limited liability companies do not have to file an annual report."
+  ],
+  [
+   "Who can be a Missouri registered agent?",
+   "An individual who lives in Missouri or a corporation authorized to do business in Missouri, with a business office that matches the LLC's registered office."
+  ]
+ ],
+ "llms_summary": "A non-resident can form a Missouri LLC by filing articles of organization ($50 online, $105 on paper) with a registered agent at a Missouri address; Missouri LLCs do not file an annual report with the Secretary of State.",
+ "sources": [
+  "https://s1.sos.mo.gov/CMSImages/Business/llc1.pdf",
+  "https://www.sos.mo.gov/business/faqs.asp",
+  "https://www.sos.mo.gov/business/corporations/generalinfo",
+  "https://www.sos.mo.gov/business/outreach/startup_guide",
+  "https://www.irs.gov/instructions/i5472"
+ ]
+}

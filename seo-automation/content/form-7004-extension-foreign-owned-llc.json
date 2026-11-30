@@ -1,0 +1,39 @@
+{
+ "slug": "form-7004-extension-foreign-owned-llc",
+ "title": "Form 7004 Extension for a Foreign-Owned LLC (Form 5472)",
+ "h1": "How a Foreign-Owned LLC Extends Its Form 5472 Deadline with Form 7004",
+ "description": "How a foreign-owned single-member LLC files Form 7004 to extend its Form 5472 and pro forma 1120 deadline, where to fax or mail it, and what it does not cover.",
+ "category": "Blog • Tax",
+ "emoji": "⏳📄🇺🇸",
+ "card_category": "US Business",
+ "body_html": "<p class=\"answer\"><strong>Short answer:</strong> A foreign-owned single-member LLC can get more time to file its pro forma Form 1120 and Form 5472 by filing Form 7004 by the regular due date, which is April 15 for a calendar-year LLC. The automatic extension is generally 6 months. Write \"Foreign-owned U.S. DE\" across the top and fax or mail it to the dedicated IRS number or address in the Form 5472 instructions, not the usual Form 7004 address.</p>\n<h2>Why this matters</h2>\n<p>A US single-member LLC owned by a non-US person is treated as a corporation for Form 5472 purposes. It files Form 5472 attached to a pro forma Form 1120 for each year with reportable transactions, such as funding the LLC or taking money out. The IRS penalty for not filing Form 5472 when due and in the manner prescribed is $25,000. If your books are not ready by the deadline, a timely extension avoids filing late. See <a href=\"form-5472-foreign-owned-llc.html\">Form 5472 explained</a>.</p>\n<h2>The deadlines</h2>\n<ul>\n<li><strong>Regular due date:</strong> the Form 1120 instructions say a corporation generally files by the 15th day of the 4th month after the end of its tax year. For a calendar-year LLC that is April 15.</li>\n<li><strong>Tax year:</strong> the Form 5472 instructions say the LLC uses the same tax year as its owner for US filing, or the calendar year if the owner has none.</li>\n<li><strong>Extension deadline:</strong> Form 7004 must be filed on or before the regular due date. A late Form 7004 does not work.</li>\n<li><strong>Extended due date:</strong> the automatic extension is generally 6 months, so October 15 for a calendar-year LLC.</li>\n</ul>\n<h2>How to fill in Form 7004</h2>\n<ol>\n<li>Enter the LLC's name, EIN and address.</li>\n<li>In Part I, line 1, enter the form code for Form 1120, as the Form 5472 instructions direct.</li>\n<li>Write \"Foreign-owned U.S. DE\" across the top of the form.</li>\n<li>File a separate Form 7004 for each return you need to extend.</li>\n</ol>\n<h2>Where to send it</h2>\n<p>The Form 5472 instructions say foreign-owned US disregarded entities must fax or mail Form 7004 to the same dedicated number and address they use for the return itself, and must not use the regular address in the Form 7004 instructions:</p>\n<ul>\n<li><strong>Fax:</strong> 855-887-7737 (300 DPI or higher).</li>\n<li><strong>Mail:</strong> Internal Revenue Service, 1973 Rulon White Blvd, M/S 6112, Attn: PIN Unit, Ogden, UT 84201.</li>\n</ul>\n<p>The general IRS \"Where to file Form 7004\" table lists a different Ogden PO box for Form 1120 filers based abroad. For a foreign-owned single-member LLC, follow the Form 5472 instructions. The IRS also says a foreign-owned US DE cannot file Form 5472 electronically, so most owners fax both the extension and the return and keep the fax confirmation.</p>\n<h2>What the extension does not do</h2>\n<ul>\n<li><strong>It does not extend time to pay.</strong> The Form 7004 instructions say it does not extend the time to pay any tax due. Most foreign-owned single-member LLCs filing a pro forma 1120 owe no tax on that return, but if the owner owes US tax personally, that is a separate deadline.</li>\n<li><strong>You will not get an approval letter.</strong> The IRS says it no longer sends a notice when an extension is approved and only writes if the request is disallowed. Keep your fax confirmation or mailing receipt as proof.</li>\n<li><strong>It does not cover your personal return.</strong> If you also file a personal US return such as Form 1040-NR, that has its own extension process. See <a href=\"do-non-residents-pay-us-tax-on-llc-income.html\">do non-residents pay US tax on LLC income</a>.</li>\n<li><strong>It does not cover state filings.</strong> State annual reports and fees have their own dates.</li>\n</ul>\n<h2>A simple calendar</h2>\n<p>For a calendar-year LLC: close your books in January, decide by early April whether you need more time, fax Form 7004 by April 15, then fax the pro forma 1120 and Form 5472 by October 15. If your LLC has no EIN yet, see <a href=\"how-to-get-ein-without-ssn.html\">getting an EIN without an SSN</a> first, and if you are winding the business down, read <a href=\"how-to-close-us-llc-non-resident.html\">how to close a US LLC as a non-resident</a>.</p>\n<p>The Residential Address works with a partner CPA on Form 5472 filings for foreign-owned LLCs, and offers <a href=\"itin-application.html\">ITIN applications</a> for $700 when an owner needs a personal US tax number.</p>\n<p>This article is general information, not tax or legal advice.</p>",
+ "faqs": [
+  [
+   "Can a foreign-owned LLC extend the Form 5472 deadline?",
+   "Yes. The Form 5472 instructions say a foreign-owned U.S. DE can request more time by filing Form 7004 by the regular due date of the return."
+  ],
+  [
+   "How long is the Form 7004 extension?",
+   "The Form 7004 instructions say the automatic extension period is generally 6 months, which moves an April 15 deadline to October 15 for a calendar-year LLC."
+  ],
+  [
+   "Where do I send Form 7004 for a foreign-owned single-member LLC?",
+   "Fax it to 855-887-7737 or mail it to Internal Revenue Service, 1973 Rulon White Blvd, M/S 6112, Attn: PIN Unit, Ogden, UT 84201, with Foreign-owned U.S. DE written across the top."
+  ],
+  [
+   "Will the IRS confirm my extension?",
+   "No. The IRS says it does not send a notice when an extension is approved and only notifies you if the request is disallowed. Keep your fax confirmation."
+  ],
+  [
+   "Does Form 7004 give me more time to pay tax?",
+   "No. Form 7004 extends the time to file only, not the time to pay any tax due."
+  ]
+ ],
+ "llms_summary": "A foreign-owned single-member US LLC extends its pro forma Form 1120 and Form 5472 deadline by filing Form 7004 by the regular due date (April 15 for calendar-year LLCs), marked Foreign-owned U.S. DE and faxed to 855-887-7737 or mailed to the IRS PIN Unit in Ogden; the extension is generally 6 months and does not extend time to pay.",
+ "sources": [
+  "https://www.irs.gov/instructions/i5472",
+  "https://www.irs.gov/pub/irs-pdf/i7004.pdf",
+  "https://www.irs.gov/pub/irs-pdf/i1120.pdf",
+  "https://www.irs.gov/filing/where-to-file-form-7004"
+ ]
+}
