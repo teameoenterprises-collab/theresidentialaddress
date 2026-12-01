@@ -42,6 +42,9 @@
     "real US residential address for international founders",
     "US residential address for German founders",
     "US residential address for UAE founders",
-    "US residential address for Indian founders"
+    "US residential address for Indian founders",
+    "US address for ITIN and IRS letters",
+    "Idaho LLC for non-residents",
+    "Kentucky LLC for non-residents"
   ]
 }
