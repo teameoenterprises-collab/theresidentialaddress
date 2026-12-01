@@ -27,3 +27,6 @@ assets/, portal/, residentalPortal/, supabase/, api/. Only create or update page
 **Titles and descriptions (Bing Webmaster checks)**
 - `title` in a content spec: 60 characters or fewer, without the brand. apply_chrome.py adds or drops " | The Residential Address" to keep the full title within 70 characters.
 - `description`: 120 to 160 characters.
+
+**Service facts (exact)**
+- US residential address: a residential unit address with a signed lease agreement and renter's insurance documents, $2,000 a year. No utilities, no utility bills, no commercial office leases. Never claim otherwise.
