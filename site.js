@@ -60,8 +60,8 @@
       eyebrow: "US residential address",
       title: "A US residential address held under a signed lease",
       text: "For founders whose bank, payment processor or IRS paperwork needs a real US residential address rather than a mailbox service.",
-      points: ["Residential unit address with a signed lease in your name", "Renter's insurance documentation", "Mail received, scanned and forwarded on request", "Not a PO box or a commercial mail receiving agency (CMRA)"],
-      price: "$2,000", per: "/ year", meta: "Billed annually, no setup fee. Usually set up within 1 to 2 business days.",
+      points: ["Residential unit address with a signed lease in your name", "Utilities included in the lease, plus renter's insurance documents", "Mail received, scanned and forwarded on request", "Not a PO box or a commercial mail receiving agency (CMRA)"],
+      price: "$2,000", per: "/ year", meta: "Lease + utilities included. Billed annually, no setup fee. Commercial office leases on request.",
       link: "us-address-for-banking.html", linkText: "How the address works for banking", wa: "Hi, I'd like a US residential address."
     },
     itin: {
