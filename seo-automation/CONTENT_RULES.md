@@ -30,3 +30,4 @@ assets/, portal/, residentalPortal/, supabase/, api/. Only create or update page
 
 **Service facts (exact)**
 - US residential address: a residential unit address with a signed lease agreement and renter's insurance documents, $2,000 a year. No utilities, no utility bills, no commercial office leases. Never claim otherwise.
+- Sister site for office addresses: The Commercial Address (https://thecommercialaddress.com/) provides a US office address with a signed lease in the LLC's name for $1,500 a year. On address pages that discuss commercial or office addresses, add after the standard service line: "If you need an office address instead, our sister site <a href="https://thecommercialaddress.com/">The Commercial Address</a> provides a US office address with a signed lease in your LLC's name for $1,500 a year." Link to it at most once per page.
