@@ -136,13 +136,14 @@
   </script>
 </head>
 <body class="v2">
+<div class="progress" aria-hidden="true"><span></span></div>
 
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ================================================================
      HEADER
      ================================================================ -->
-<header class="hdr" id="hdr">
+<header class="hdr dark" id="hdr">
   <div class="hdr__in wrap">
     <a class="brand" href="index.html" aria-label="The Residential Address, home">
       <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14.5 16 5l11 9.5V27H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12.5 27v-8h7v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
@@ -170,7 +171,7 @@
       <a class="nav__link" href="about.html">About</a>
     </nav>
 
-    <a class="btn btn--ink btn--sm hdr__cta" href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" data-track="cta_header_whatsapp" data-loc="header">
+    <a class="btn btn--primary btn--sm hdr__cta" href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" data-track="cta_header_whatsapp" data-loc="header">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
       WhatsApp us
     </a>
@@ -182,7 +183,7 @@
 </header>
 
 <!-- Phone menu -->
-<div class="sheet" id="sheet" hidden>
+<div class="sheet dark" id="sheet" hidden>
   <nav class="sheet__nav" aria-label="Mobile">
     <a href="#receive">What you get</a>
     <a href="#how-it-works">How it works</a>
@@ -196,7 +197,7 @@
     <a href="about.html">About</a>
   </nav>
   <div class="sheet__foot">
-    <a class="btn btn--ink btn--block" href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" data-track="cta_menu_whatsapp" data-loc="mobile_menu">
+    <a class="btn btn--primary btn--block" href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" data-track="cta_menu_whatsapp" data-loc="mobile_menu">
       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
       WhatsApp us
     </a>
@@ -208,20 +209,21 @@
   <!-- ================================================================
        01 HERO: the offer, the price, the action
        ================================================================ -->
-  <section class="hero" id="top">
+  <section class="hero dark" id="top">
+    <div class="hero__bg" aria-hidden="true"><span class="glow glow--a"></span><span class="glow glow--b"></span><span class="hero__rule"></span></div>
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="kicker hero__in" style="--i:0">US address for bank &amp; Stripe applications</p>
-        <h1 class="h1 hero__in" style="--i:1">A real US residential address, <em class="serif">with the lease to prove&nbsp;it.</em></h1>
-        <p class="lede hero__in" style="--i:2">Banks and payment processors check whether your address is a home or a mailbox store. We give non-US founders a residential unit on a signed lease in their name, with renter's insurance documents and mail handling.</p>
+        <p class="kicker" data-hero>US address for bank &amp; Stripe applications</p>
+        <h1 class="h1" data-hero data-split>A real US residential address, <em class="serif">with the lease to <span class="nw">prove it.</span></em></h1>
+        <p class="lede" data-hero>Banks and payment processors check whether your address is a home or a mailbox store. We give non-US founders a residential unit on a signed lease in their name, with renter's insurance documents and mail handling.</p>
 
-        <div class="hero__price hero__in" style="--i:3">
+        <div class="hero__price" data-hero>
           <span class="hero__amount">$2,000</span>
           <span class="hero__terms">a year, billed annually.<br>No setup fee.</span>
         </div>
 
-        <div class="hero__actions hero__in" style="--i:4">
-          <a class="btn btn--ink" href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" data-track="cta_hero_whatsapp" data-loc="hero">
+        <div class="hero__actions" data-hero>
+          <a class="btn btn--primary" data-magnetic href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" data-track="cta_hero_whatsapp" data-loc="hero">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
             Get started on WhatsApp
           </a>
@@ -231,6 +233,7 @@
 
       <!-- Document stack (illustrative specimens) -->
       <div class="stack" aria-label="Illustration of the documents you receive: a signed residential lease, renter's insurance documents and scanned mail" role="img">
+        <div class="stack__tilt">
         <div class="doc doc--mail" style="--d:2">
           <div class="doc__tag">Mail · scanned</div>
           <div class="env">
@@ -264,10 +267,11 @@
           </div>
           <span class="stamp stamp--specimen" aria-hidden="true">Specimen</span>
         </div>
+        </div>
       </div>
     </div>
 
-    <ul class="wrap facts" aria-label="Key facts">
+    <ul class="wrap facts" aria-label="Key facts" data-hero>
       <li><strong>1–2 business days</strong><span>from payment to address and documents</span></li>
       <li><strong>Founders in 40+ countries</strong><span>use the address for US banking</span></li>
       <li><strong>Replacement or refund</strong><span>if a US bank or processor rejects the address</span></li>
@@ -337,7 +341,8 @@
   <!-- ================================================================
        03 WHAT YOU RECEIVE: the deliverables (signature scroll moment)
        ================================================================ -->
-  <section class="sec sec--paper2" id="receive">
+  <section class="sec dark" id="receive">
+    <div class="sec__glow" aria-hidden="true"></div>
     <span id="services" class="anchor-alias" aria-hidden="true"></span>
     <div class="wrap">
       <div class="sec__head" data-reveal>
@@ -422,15 +427,15 @@
   <!-- ================================================================
        04 PRICE + GUARANTEE
        ================================================================ -->
-  <section class="sec sec--ink" id="pricing">
+  <section class="sec sec--alt" id="pricing">
     <div class="wrap price">
       <div class="price__head" data-reveal>
-        <p class="kicker kicker--light">Pricing</p>
+        <p class="kicker">Pricing</p>
         <h2 class="h2">One price. <em class="serif">Everything above included.</em></h2>
-        <p class="body body--light">No setup fee, no add-ons, no long-term contract. Renew each year if you still need the address.</p>
+        <p class="body">No setup fee, no add-ons, no long-term contract. Renew each year if you still need the address.</p>
       </div>
 
-      <div class="price__card" data-reveal>
+      <div class="price__card dark" data-reveal data-spot>
         <div class="price__top">
           <p class="price__name">US residential address</p>
           <p class="price__amount"><span>$2,000</span> / year</p>
@@ -443,17 +448,17 @@
           <li>Mail scanning; originals forwarded at shipping cost</li>
           <li>Support on WhatsApp and email</li>
         </ul>
-        <a class="btn btn--paper btn--block" href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" data-track="cta_pricing_whatsapp" data-loc="pricing">
+        <a class="btn btn--primary btn--block" href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" data-track="cta_pricing_whatsapp" data-loc="pricing">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
           Get started on WhatsApp
         </a>
       </div>
 
       <div class="guarantee" data-reveal>
-        <span class="stamp stamp--light" data-stamp aria-hidden="true">Refund<br>or replace</span>
+        <span class="stamp stamp--copper" data-stamp aria-hidden="true">Refund<br>or replace</span>
         <div>
           <h3 class="h3">If the address is rejected, you don't pay for it.</h3>
-          <p class="body body--light">If a US bank or payment processor rejects the address, we replace it with a new address at no cost or refund you in full.</p>
+          <p class="body">If a US bank or payment processor rejects the address, we replace it with a new address at no cost or refund you in full.</p>
           <!-- [PLACEHOLDER: link to written refund policy once confirmed by the owner] -->
         </div>
       </div>
@@ -470,7 +475,9 @@
         <h2 class="h2">From first message to documents in <em class="serif">about two days.</em></h2>
       </div>
 
-      <ol class="steps" data-reveal>
+      <div class="steps-wrap" data-steps>
+      <div class="steps__rail" aria-hidden="true"><span></span></div>
+      <ol class="steps">
         <li>
           <span class="steps__when">Today</span>
           <h3 class="h3">Message us</h3>
@@ -492,13 +499,14 @@
           <p class="body">Your address, signed lease, insurance documents and mail handling are ready to use.</p>
         </li>
       </ol>
+      </div>
     </div>
   </section>
 
   <!-- ================================================================
        06 WHO IT'S FOR: country guides + founder words
        ================================================================ -->
-  <section class="sec sec--paper2" id="founders">
+  <section class="sec dark" id="founders">
     <div class="wrap split split--even">
       <div data-reveal>
         <p class="kicker">Who it's for</p>
@@ -598,16 +606,17 @@
   <!-- ================================================================
        09 CLOSING CTA
        ================================================================ -->
-  <section class="sec sec--ink closer" id="contact">
-    <div class="wrap closer__in" data-reveal>
-      <h2 class="h1 closer__title">The address your application <em class="serif">is missing.</em></h2>
-      <p class="body body--light">$2,000 a year. Documents in 1–2 business days. Replacement or refund if a US bank or processor rejects it.</p>
+  <section class="sec dark closer" id="contact">
+    <div class="hero__bg" aria-hidden="true"><span class="glow glow--c"></span></div>
+    <div class="wrap closer__in">
+      <h2 class="h1 closer__title" data-split>The address your application <em class="serif">is missing.</em></h2>
+      <p class="body">$2,000 a year. Documents in 1–2 business days. Replacement or refund if a US bank or processor rejects it.</p>
       <div class="closer__actions">
-        <a class="btn btn--paper" href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" data-track="cta_closer_whatsapp" data-loc="closer">
+        <a class="btn btn--primary" data-magnetic href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" data-track="cta_closer_whatsapp" data-loc="closer">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
           Get started on WhatsApp
         </a>
-        <a class="link-arrow link-arrow--light" href="mailto:support@theresidentialaddress.com" data-track="cta_closer_email">support@theresidentialaddress.com</a>
+        <a class="link-arrow" href="mailto:support@theresidentialaddress.com" data-track="cta_closer_email">support@theresidentialaddress.com</a>
       </div>
     </div>
   </section>
@@ -617,7 +626,7 @@
 <!-- ================================================================
      FOOTER
      ================================================================ -->
-<footer class="ftr">
+<footer class="ftr dark">
   <div class="wrap">
     <div class="ftr__grid">
       <div class="ftr__brand">
@@ -675,12 +684,16 @@
 <!-- Phone sticky CTA -->
 <div class="dock" id="dock" aria-hidden="true">
   <div class="dock__price"><strong>$2,000</strong>/yr</div>
-  <a class="btn btn--ink btn--sm" href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" tabindex="-1" data-track="cta_dock_whatsapp" data-loc="mobile_dock">
+  <a class="btn btn--primary btn--sm" href="https://wa.me/16474367072?text=Hi%2C%20I%27d%20like%20a%20US%20residential%20address." target="_blank" rel="noopener" tabindex="-1" data-track="cta_dock_whatsapp" data-loc="mobile_dock">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
     WhatsApp us
   </a>
 </div>
 
+<script src="assets/v2/vendor/gsap.min.js" defer></script>
+<script src="assets/v2/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/v2/vendor/SplitText.min.js" defer></script>
+<script src="assets/v2/vendor/lenis.min.js" defer></script>
 <script src="assets/v2/home.js" defer></script>
 </body>
 </html>
