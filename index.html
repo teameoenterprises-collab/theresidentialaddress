@@ -45,7 +45,20 @@
   <link rel="preload" href="assets/v2/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/v2/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/v2/home.css" />
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    /* Runs before first paint: decide whether the once-per-visit logo intro plays. */
+    (function (h) {
+      h.classList.add('js');
+      try {
+        var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!rm && !location.hash && !sessionStorage.getItem('tra_intro')) {
+          h.classList.add('intro-on');
+          /* failsafe: never leave the cover up if the scripts don't run */
+          setTimeout(function () { if (!window.__traIntro) h.classList.remove('intro-on'); }, 2500);
+        }
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
 
   <!-- tra:social -->
   <meta property="og:type" content="website">
@@ -136,6 +149,12 @@
   </script>
 </head>
 <body class="v2">
+<div class="intro dark" aria-hidden="true">
+  <div class="brand intro__brand">
+    <svg class="brand__mark" viewBox="0 0 32 32"><path pathLength="1" d="M5 14.5 16 5l11 9.5V27H5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path pathLength="1" d="M12.5 27v-8h7v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    <span class="brand__name">The Residential Address</span>
+  </div>
+</div>
 <div class="progress" aria-hidden="true"><span></span></div>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -151,9 +170,9 @@
     </a>
 
     <nav class="nav" aria-label="Primary">
-      <a class="nav__link" href="#receive">What you get</a>
-      <a class="nav__link" href="#how-it-works">How it works</a>
-      <a class="nav__link" href="#pricing">Pricing</a>
+      <a class="nav__link" href="#receive" data-spy="receive">What you get</a>
+      <a class="nav__link" href="#how-it-works" data-spy="how-it-works">How it works</a>
+      <a class="nav__link" href="#pricing" data-spy="pricing">Pricing</a>
       <div class="dd" data-dd>
         <button class="nav__link dd__btn" type="button" aria-expanded="false" aria-controls="ddServices">
           Services
@@ -234,7 +253,7 @@
       <!-- Document stack (illustrative specimens) -->
       <div class="stack" aria-label="Illustration of the documents you receive: a signed residential lease, renter's insurance documents and scanned mail" role="img">
         <div class="stack__tilt">
-        <div class="doc doc--mail" style="--d:2">
+        <div class="doc doc--mail">
           <div class="doc__tag">Mail · scanned</div>
           <div class="env">
             <div class="env__from"><span class="bar w40"></span><span class="bar w30"></span></div>
@@ -242,7 +261,7 @@
             <div class="env__to"><span class="env__label">To</span><span class="ink-hand">Your Name</span><span class="bar w55"></span><span class="bar w45"></span></div>
           </div>
         </div>
-        <div class="doc doc--ins" style="--d:1">
+        <div class="doc doc--ins">
           <div class="doc__tag">Renter's insurance</div>
           <p class="doc__title">Declarations page</p>
           <dl class="fields">
@@ -252,7 +271,7 @@
           </dl>
           <div class="lines"><span class="bar w90"></span><span class="bar w75"></span><span class="bar w85"></span></div>
         </div>
-        <div class="doc doc--lease" style="--d:0">
+        <div class="doc doc--lease">
           <div class="doc__tag">Residential lease</div>
           <p class="doc__title">Residential Lease Agreement</p>
           <dl class="fields">
@@ -263,7 +282,7 @@
           <div class="lines"><span class="bar w95"></span><span class="bar w85"></span><span class="bar w90"></span><span class="bar w60"></span></div>
           <div class="sig">
             <div><span class="ink-hand sig__hand">Your Name</span><span class="sig__line">Tenant</span></div>
-            <div><span class="sig__hand sig__hand--blank"></span><span class="sig__line">Landlord</span></div>
+            <div><span class="sig__hand"></span><span class="sig__line">Landlord</span></div>
           </div>
           <span class="stamp stamp--specimen" aria-hidden="true">Specimen</span>
         </div>
@@ -396,7 +415,7 @@
             <div class="lines"><span class="bar w95"></span><span class="bar w85"></span><span class="bar w90"></span><span class="bar w70"></span><span class="bar w80"></span></div>
             <div class="sig">
               <div><span class="ink-hand sig__hand">Your Name</span><span class="sig__line">Tenant</span></div>
-              <div><span class="sig__hand sig__hand--blank"></span><span class="sig__line">Landlord</span></div>
+              <div><span class="sig__hand"></span><span class="sig__line">Landlord</span></div>
             </div>
             <span class="stamp stamp--ok">Signed</span>
           </div>
