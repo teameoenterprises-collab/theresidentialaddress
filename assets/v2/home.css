@@ -63,7 +63,7 @@
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr-h) + 16px); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--hdr-h); }
 html:not(.lenis) { scroll-behavior: smooth; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -536,3 +536,46 @@ body.is-locked { overflow: hidden; }
 .nw { white-space: nowrap; }
 .h2 + .body { margin-top: 22px; }
 .receive__stage { height: min(480px, 68svh); }
+
+
+/* =====================================================================
+   v2.2 — navy section atmosphere + cursor field on ivory sections
+   ===================================================================== */
+
+/* navy sections share the hero's light, placed differently per section */
+.sec__bg::before { -webkit-mask-image: radial-gradient(110% 90% at 50% 40%, #000 25%, transparent 78%); mask-image: radial-gradient(110% 90% at 50% 40%, #000 25%, transparent 78%); }
+.sec__bg .glow--a { top: 4%; right: -14vw; background: radial-gradient(closest-side, rgba(207,124,69,.34), rgba(207,124,69,0)); }
+.sec__bg .glow--b { bottom: -6vw; left: -16vw; }
+.glow--blue-r { width: 50vw; max-width: 720px; aspect-ratio: 1; right: -12vw; top: -8vw; background: radial-gradient(closest-side, rgba(58,92,150,.42), rgba(58,92,150,0)); }
+.glow--copper-l { width: 44vw; max-width: 640px; aspect-ratio: 1; left: -14vw; bottom: -10vw; background: radial-gradient(closest-side, rgba(207,124,69,.28), rgba(207,124,69,0)); }
+.sec.dark > .wrap { position: relative; z-index: 1; }
+.sec.dark { isolation: isolate; }
+
+/* ivory sections: graph-paper lens + warm light under the cursor */
+main > section:not(.dark) { isolation: isolate; }
+main > section:not(.dark) > .wrap { position: relative; z-index: 1; }
+.cursorfx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .6s var(--ease); --x: -999px; --y: -999px; }
+section.is-hot > .cursorfx { opacity: 1; }
+.cursorfx::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(rgba(11,20,36,.40) 1.1px, transparent 1.6px),
+    linear-gradient(rgba(156,79,37,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156,79,37,.10) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+  background-position: 0 0, -1px -1px, -1px -1px;
+  -webkit-mask-image: radial-gradient(240px circle at var(--x) var(--y), #000 0%, rgba(0,0,0,.55) 45%, transparent 100%);
+          mask-image: radial-gradient(240px circle at var(--x) var(--y), #000 0%, rgba(0,0,0,.55) 45%, transparent 100%);
+}
+.cursorfx::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(520px circle at var(--x) var(--y), rgba(207,124,69,.18), rgba(207,124,69,.06) 40%, transparent 70%);
+}
+
+/* rows catch a soft light where the cursor is */
+@media (hover: hover) and (pointer: fine) {
+  .ledger tbody tr:not(.ledger__ours):hover { background: radial-gradient(260px circle at var(--rx, 50%) 50%, rgba(207,124,69,.10), transparent 70%); }
+  .more__list a:hover, .faq summary:hover { background: radial-gradient(320px circle at var(--rx, 50%) 50%, rgba(207,124,69,.09), transparent 70%); }
+}
+
+@media (prefers-reduced-motion: reduce) { .cursorfx { display: none; } }

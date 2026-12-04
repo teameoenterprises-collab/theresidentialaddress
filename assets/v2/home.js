@@ -51,8 +51,9 @@
     var target = document.querySelector(id);
     if (!target) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(target, { offset: -hdrH() - 8, duration: 1.1 });
-    else target.scrollIntoView({ behavior: mqReduce.matches ? "auto" : "smooth" });
+    var y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - hdrH()));
+    if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+    else window.scrollTo({ top: y, behavior: mqReduce.matches ? "auto" : "smooth" });
     history.replaceState(null, "", id);
   });
 
@@ -136,6 +137,35 @@
   }
 
   var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
+
+  /* ---------- ivory sections: a "graph paper" lens + warm light follow the cursor ---------- */
+  if (canHover && !mqReduce.matches) {
+    $$("main > section:not(.dark)").forEach(function (sec) {
+      var fx = document.createElement("div");
+      fx.className = "cursorfx"; fx.setAttribute("aria-hidden", "true");
+      sec.insertBefore(fx, sec.firstChild);
+      var st = { x: -999, y: -999 }, raf = 0;
+      var paint = function () { raf = 0; fx.style.setProperty("--x", st.x + "px"); fx.style.setProperty("--y", st.y + "px"); };
+      var qx = hasGsap ? gsap.quickTo(st, "x", { duration: 0.6, ease: "power3", onUpdate: paint }) : null;
+      var qy = hasGsap ? gsap.quickTo(st, "y", { duration: 0.6, ease: "power3", onUpdate: paint }) : null;
+      var first = true;
+      sec.addEventListener("pointermove", function (e) {
+        var r = sec.getBoundingClientRect(), x = e.clientX - r.left, yy = e.clientY - r.top;
+        if (first || !qx) { st.x = x; st.y = yy; if (qx) { qx(x, x); qy(yy, yy); } paint(); first = false; }
+        else { qx(x); qy(yy); }
+      });
+      sec.addEventListener("pointerenter", function () { sec.classList.add("is-hot"); });
+      sec.addEventListener("pointerleave", function () { sec.classList.remove("is-hot"); first = true; });
+    });
+
+    /* comparison rows and service rows lean toward the cursor */
+    $$(".ledger tbody tr, .more__list a, .faq summary").forEach(function (row) {
+      row.addEventListener("pointermove", function (e) {
+        var r = row.getBoundingClientRect();
+        row.style.setProperty("--rx", ((e.clientX - r.left) / r.width * 100) + "%");
+      });
+    });
+  }
 
   if (!motionOK) return; /* reduced motion or GSAP missing: static, fully readable page */
 
@@ -245,6 +275,13 @@
     scrollTrigger: { trigger: ".index", start: "top 85%", once: true } });
   gsap.from(".more__list li", { autoAlpha: 0, y: 14, duration: 0.8, ease: E, stagger: 0.06,
     scrollTrigger: { trigger: ".more__list", start: "top 88%", once: true } });
+
+  /* navy section glows drift slowly and parallax with scroll */
+  $$(".glow--drift").forEach(function (g, i) {
+    gsap.to(g, { x: i % 2 ? -50 : 60, y: i % 2 ? 40 : -30, duration: 9 + i * 1.7, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    gsap.fromTo(g, { yPercent: -10 }, { yPercent: 14, ease: "none", immediateRender: false,
+      scrollTrigger: { trigger: g.closest("section"), start: "top bottom", end: "bottom top", scrub: 0.6 } });
+  });
 
   /* closer glow breathes */
   gsap.fromTo(".closer .glow--c", { scale: 0.7, autoAlpha: 0.4 }, { scale: 1.1, autoAlpha: 1, ease: "none",
