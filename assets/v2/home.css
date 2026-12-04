@@ -230,8 +230,18 @@ body.is-locked { overflow: hidden; }
 .hero__terms { font-size: 0.9375rem; line-height: 1.4; color: var(--muted); padding-left: 18px; border-left: 1px solid var(--line-strong); }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-top: 6px; }
 
-/* hide hero pieces until GSAP plays them (never when JS/motion is off) */
-.motion [data-hero], .motion .doc { visibility: hidden; }
+/* The headline, intro text and price paint immediately (that's what speed tests measure).
+   Only the documents, buttons and facts wait for their entrance. */
+.motion .hero__actions, .motion .hero .facts, .motion .doc { visibility: hidden; }
+/* pre-offset from the very first paint, so the drift never jumps */
+.motion .hero .kicker, .motion .hero .h1, .motion .hero .lede, .motion .hero__price { transform: translateY(16px); }
+
+/* one copper sheen across the italic part of the headline */
+.motion .hero .h1 .serif {
+  background: linear-gradient(100deg, #f6dcc4 0%, #f6dcc4 40%, #fff6ec 50%, #f6dcc4 60%, #f6dcc4 100%) 100% 0 / 260% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 
 /* document stack */
 .stack { position: relative; max-width: 540px; width: 100%; justify-self: end; perspective: 1400px; }
@@ -606,3 +616,8 @@ section.is-hot > .cursorfx { opacity: 1; }
 
 /* sections receive focus after in-page navigation (keyboard users) without an outline box */
 section[tabindex="-1"]:focus { outline: none; }
+
+/* v2.4 perf: hero glows and papers animate on their own compositor layers (no per-frame repaint) */
+.hero .glow { will-change: transform, opacity; }
+.motion .hero .doc { will-change: transform, opacity; }
+.motion .stack__tilt { will-change: transform; }

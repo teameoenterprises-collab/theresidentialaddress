@@ -12,13 +12,15 @@
   </script>
   <!-- Meta Pixel Code -->
   <script>
+  /* Events queue immediately; the pixel file itself loads once the page has finished loading. */
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
+  n.queue=[];var load=function(){t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  s.parentNode.insertBefore(t,s)};
+  if(b.readyState==='complete')load();else f.addEventListener('load',load)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '1282440050634686');
   fbq('track', 'PageView');
@@ -51,10 +53,11 @@
       h.classList.add('js');
       try {
         var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!rm) h.classList.add('motion');
         if (!rm && !location.hash && !sessionStorage.getItem('tra_intro')) {
           h.classList.add('intro-on');
           /* failsafe: never leave the cover up if the scripts don't run */
-          setTimeout(function () { if (!window.__traIntro) h.classList.remove('intro-on'); }, 2500);
+          setTimeout(function () { if (!window.__traIntro) h.classList.remove('intro-on', 'motion'); }, 1600);
         }
       } catch (e) {}
     })(document.documentElement);
@@ -233,7 +236,7 @@
     <div class="wrap hero__grid">
       <div class="hero__copy">
         <p class="kicker" data-hero>US address for bank &amp; Stripe applications</p>
-        <h1 class="h1" data-hero data-split>A real US residential address, <em class="serif">with the lease to <span class="nw">prove it.</span></em></h1>
+        <h1 class="h1" data-hero>A real US residential address, <em class="serif">with the lease to <span class="nw">prove it.</span></em></h1>
         <p class="lede" data-hero>Banks and payment processors check whether your address is a home or a mailbox store. We give non-US founders a residential unit on a signed lease in their name, with renter's insurance documents and mail handling.</p>
 
         <div class="hero__price" data-hero>
@@ -710,10 +713,10 @@
   </a>
 </div>
 
-<script src="assets/v2/vendor/gsap.min.js" defer></script>
-<script src="assets/v2/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/v2/vendor/SplitText.min.js" defer></script>
-<script src="assets/v2/vendor/lenis.min.js" defer></script>
-<script src="assets/v2/home.js" defer></script>
+<script src="assets/v2/vendor/gsap.min.js" defer fetchpriority="low"></script>
+<script src="assets/v2/vendor/ScrollTrigger.min.js" defer fetchpriority="low"></script>
+<script src="assets/v2/vendor/SplitText.min.js" defer fetchpriority="low"></script>
+<script src="assets/v2/vendor/lenis.min.js" defer fetchpriority="low"></script>
+<script src="assets/v2/home.js" defer fetchpriority="low"></script>
 </body>
 </html>

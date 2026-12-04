@@ -1,0 +1,6 @@
+# Netlify: long-term browser caching for files that never change.
+# (home.css and home.js are left on Netlify's default so edits show up immediately.)
+/assets/v2/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/v2/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

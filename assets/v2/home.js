@@ -20,7 +20,7 @@
     ScrollTrigger.config({ ignoreMobileResize: true });
   }
   if (motionOK) root.classList.add("motion");
-  else root.classList.remove("intro-on"); /* no motion: no intro, page shows immediately */
+  else root.classList.remove("intro-on", "motion"); /* no motion: no intro, page shows immediately */
   window.__traIntro = true;              /* tell the head failsafe we're in charge */
 
   /* =================================================================
@@ -206,10 +206,18 @@
      MOTION
      ================================================================= */
   var E = "expo.out";
+  var docs = $$(".hero .doc");
   var started = false;
-  var go = function () { if (!started) { started = true; initMotion(); } };
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
-  setTimeout(go, 800);
+  var go = function () { if (!started) { started = true; initScroll(); } };
+  /* hero now; scroll-section setup (line splitting, ~30 triggers) once the page is loaded and the browser is idle,
+     so it never competes with the first paint */
+  initHero();
+  var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 1); };
+  var schedule = function () {
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { idle(go, { timeout: 1200 }); });
+  };
+  if (document.readyState === "complete") schedule(); else window.addEventListener("load", schedule);
+  setTimeout(go, 2500); /* hard ceiling */
 
   function splitLines(el) {
     if (!window.SplitText) return [el];
@@ -245,11 +253,12 @@
     var handed = false;
     var handOff = function () { if (!handed) { handed = true; next(); } };
     var tl = gsap.timeline({ onComplete: finish });
-    tl.fromTo($$("path", ib), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut", stagger: 0.14 })
-      .from($(".brand__name", ib), { autoAlpha: 0, x: -12, duration: 0.7, ease: E }, 0.3)
-      .to(ib, { x: 0, y: 0, scale: 1, duration: 0.95, ease: "expo.inOut" }, "+=0.3")
-      .to(intro, { backgroundColor: "rgba(10,18,32,0)", "--intro-glow": 0, duration: 0.55, ease: "power1.out" }, "-=0.4")
-      .add(handOff, "-=0.6");
+    tl.fromTo($$("path", ib), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut", stagger: 0.08 })
+      .from($(".brand__name", ib), { autoAlpha: 0, x: -10, duration: 0.45, ease: E }, 0.12)
+      .addLabel("glide", 0.5)
+      .to(ib, { x: 0, y: 0, scale: 1, duration: 0.65, ease: "expo.inOut" }, "glide")
+      .to(intro, { backgroundColor: "rgba(10,18,32,0)", "--intro-glow": 0, duration: 0.45, ease: "power1.out" }, "glide+=0.1")
+      .add(handOff, "glide");
 
     /* any input skips ahead */
     var skipEvents = ["wheel", "touchstart", "keydown", "pointerdown"];
@@ -268,26 +277,30 @@
     }
   }
 
-  function initMotion() {
-    /* hero timeline is built now, played after the intro */
-    var h1Lines = splitLines($(".hero .h1"));
-    var docs = $$(".hero .doc");
+  function initHero() {
+    /* The headline, intro text and price are already painted (fast first paint for users and for
+       Google's speed score). They only drift into place: transform, never hidden. */
     var heroTl = gsap.timeline({ paused: true, defaults: { ease: E } });
     heroTl
-      .set("[data-hero], .hero .doc", { visibility: "visible" })
-      .from(".hero .glow", { autoAlpha: 0, scale: 0.6, duration: 2.2, stagger: 0.2, ease: "power2.out" }, 0)
-      .from(".hero .kicker", { autoAlpha: 0, y: 12, duration: 0.8 }, 0.1)
-      .from(h1Lines, { yPercent: 110, duration: 1.1, stagger: 0.09 }, 0.15)
-      .from(".hero .lede", { autoAlpha: 0, y: 18, duration: 1 }, 0.5)
-      .from(".hero__price", { autoAlpha: 0, y: 18, duration: 1 }, 0.6)
-      .from(".hero__actions", { autoAlpha: 0, y: 18, duration: 1 }, 0.7)
+      .set(".hero__actions, .hero .facts, .hero .doc", { visibility: "visible" })
+      .from(".hero .glow", { autoAlpha: 0, scale: 0.6, duration: 1.8, stagger: 0.15, ease: "power2.out" }, 0)
+      .to(".hero .kicker", { y: 0, duration: 0.9 }, 0)
+      .to(".hero .h1", { y: 0, duration: 1.1 }, 0.04)
+      .to(".hero .h1 .serif", { backgroundPosition: "0% 0", duration: 1.1, ease: "power2.inOut" }, 0.35)
+      .to(".hero .lede", { y: 0, duration: 1 }, 0.1)
+      .to(".hero__price", { y: 0, duration: 1 }, 0.16)
+      .from(".hero__actions", { autoAlpha: 0, y: 16, duration: 0.9 }, 0.22)
       .from(docs.slice().reverse(), {
-        autoAlpha: 0, y: 140, rotationX: -25, rotationZ: function (i) { return [8, -6, 4][i]; },
-        transformOrigin: "50% 100%", duration: 1.5, stagger: 0.14
-      }, 0.35)
-      .from(".hero .facts li", { autoAlpha: 0, y: 16, duration: 0.9, stagger: 0.08 }, 0.95);
+        autoAlpha: 0, y: 120, rotationX: -22, rotationZ: function (i) { return [8, -6, 4][i]; },
+        transformOrigin: "50% 100%", duration: 1.3, stagger: 0.12
+      }, 0.15)
+      .from(".hero .facts li", { autoAlpha: 0, y: 14, duration: 0.8, stagger: 0.07 }, 0.5);
 
+    heroTl.eventCallback("onComplete", function () { gsap.set(docs, { willChange: "auto" }); });
     runIntro(function () { heroTl.play(); });
+  }
+
+  function initScroll() {
 
     /* scroll progress hairline */
     gsap.to(".progress span", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
